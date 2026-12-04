@@ -463,7 +463,7 @@ function checkWrittenAnswer(response, item, questionId) {
   const normalized = normalizeAnswer(response);
   const matched = item.criteria.filter(group => group.some(term => matchesAnswerTerm(normalized, term)));
   const required = Math.min(item.criteria.length, Math.max(2, Math.ceil(item.criteria.length * 0.6)));
-  const correct = matched.length >= required;
+  const correct = matched.length >= required || answerSemanticallyMatches(normalized, item);
   answered = true;
   reviewedWritten.add(questionId);
   localStorage.setItem("fieldnotes-written-reviewed", JSON.stringify([...reviewedWritten]));
@@ -475,7 +475,7 @@ function checkWrittenAnswer(response, item, questionId) {
   const missing = item.criteria.filter(group => !group.some(term => matchesAnswerTerm(normalized, term))).map(group => group[0]);
   const feedback = document.getElementById("answerFeedback");
   feedback.classList.toggle("wrong", !correct);
-  feedback.innerHTML = `<strong>${correct ? "Accepted — good explanation." : "Not quite yet."}</strong> Matched ${matched.length} of ${item.criteria.length} key ideas. ${correct ? "" : `Review: ${missing.join(", ")}. `}<br><span class="model-answer"><b>One strong answer:</b> ${item.answer}</span>`;
+  feedback.innerHTML = `<strong>${correct ? "Accepted — your answer matches the key meaning." : "Not quite yet."}</strong> ${correct ? "" : `Matched ${matched.length} of ${item.criteria.length} key ideas. Review: ${missing.join(", ")}. `}<br><span class="model-answer"><b>One strong answer:</b> ${item.answer}</span>`;
   document.getElementById("submitAnswer").disabled = true;
   document.getElementById("nextQuestion").disabled = false;
   updateProgress();
@@ -491,10 +491,13 @@ const answerSynonyms = [
   ["liquid", "fluid"],
   ["current", "stream", "flow"],
   ["heat", "warmth", "thermal", "hot", "warm"],
+  ["cool", "cold", "chilly", "winter", "lower temperature", "decrease temperature"],
+  ["block", "cover", "close", "shade", "obscure", "screen"],
+  ["sunlight", "sun light", "sun rays", "sun"],
+  ["surface", "ground"],
   ["air", "atmosphere"],
   ["absorb", "take in"],
   ["send back", "return", "give back"],
-  ["sunlight", "sun light", "sun rays"],
   ["pollution", "contamination"],
   ["acid rain", "acidic rain", "acidic precipitation"],
   ["microbe", "microorganism", "germ"],
@@ -511,6 +514,30 @@ const answerSynonyms = [
   ["common", "more frequent"],
   ["energy", "fuel"]
 ];
+const answerStopWords = new Set([
+  "a", "an", "and", "are", "as", "at", "be", "because", "been", "being", "but",
+  "by", "can", "could", "did", "do", "does", "for", "from", "had", "has", "have",
+  "how", "in", "into", "is", "it", "its", "may", "might", "of", "on", "or", "our",
+  "some", "than", "that", "the", "their", "then", "there", "these", "they", "this",
+  "those", "through", "to", "under", "up", "was", "we", "were", "what", "when",
+  "where", "which", "while", "who", "why", "will", "with", "would", "you", "your"
+]);
+function answerContentWords(text) {
+  return normalizeAnswer(text).split(" ").filter(word => word && !answerStopWords.has(word));
+}
+function answerSemanticallyMatches(response, item) {
+  const responseWords = answerContentWords(response);
+  const questionWords = answerContentWords(item.q);
+  const expectedWords = answerContentWords(item.answer).filter(expectedWord =>
+    !questionWords.some(questionWord => answerWordsMatch(questionWord, expectedWord))
+  );
+  if (!expectedWords.length || !responseWords.length) return false;
+  const matchedCount = expectedWords.filter(expectedWord =>
+    responseWords.some(responseWord => answerWordsMatch(responseWord, expectedWord))
+  ).length;
+  const required = Math.max(1, Math.ceil(expectedWords.length * 0.5));
+  return matchedCount >= required;
+}
 function answerWordForms(word) {
   const forms = new Set([word]);
   if (word.length > 4 && word.endsWith("ies")) forms.add(`${word.slice(0, -3)}y`);

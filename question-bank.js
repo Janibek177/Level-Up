@@ -18,7 +18,7 @@ window.fieldnotesQuestionBank = [
   ["1.2",null,"How can air carry pollution far from its source?", "Air currents can carry gases and particles far from where they began.", [["air","currents","wind"],["carry","far","source"]]],
   ["1.2",null,"How can some pollutants form acid rain?", "Some pollutants react with water in the air and help form acid rain.", [["react","water"],["air","acid rain"]]],
   ["1.2",null,"What can a large volcanic eruption send into the atmosphere?", "A large volcanic eruption can send ash and gases into the air.", [["volcanic eruption","ash"],["gases","air"]]],
-  ["1.2",null,"How can volcanic ash cool the surface for a short time?", "Ash and particles can block some sunlight and cool the surface temporarily.", [["ash","particles"],["block","sunlight"],["cool","short time"]]],
+  ["1.2",null,"How can volcanic ash cool the surface for a short time?", "Ash and particles can block some sunlight and cool the surface temporarily.", [["block","cover","close","shade","obscure"],["sunlight","sun"],["cool","cold","winter","lower temperature","short time"]]],
   ["1.2",null,"Name two Earth systems that changes in air can affect.", "Changes in air can affect oceans and living things.", [["air","oceans"],["living things","life"]]],
 
   ["1.3",null,"What is moulting?", "Moulting is the process in which a crab sheds its hard outer skeleton.", [["moulting","shed"],["hard outer skeleton","shell"]]],
