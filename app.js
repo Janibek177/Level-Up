@@ -124,9 +124,35 @@ const unit2Chapters = [
     photoTitle: "How skin responds to sunlight"
   }
 ];
-const bookUnits = [...units, ...unit2Chapters];
+const unit3Chapters = [
+  {
+    id: "3.1", title: "Body's defenses", subtitle: "The immune system", image: 1, pages: "PHOTOS 01–09",
+    intro: "The immune system protects the body by recognising threats, coordinating different kinds of defence, and remembering some pathogens.",
+    notes: [
+      ["01", "The body's first line of defence includes physical and chemical barriers that make it harder for pathogens to enter."],
+      ["02", "<b>Innate immunity</b> responds quickly and broadly. <b>Adaptive immunity</b> targets particular antigens and can form long-lasting memory."],
+      ["03", "B cells can produce antibodies that bind particular antigens. T cells help coordinate responses or destroy infected cells."],
+      ["04", "Inflammation helps bring immune activity to an affected area. An allergy is an immune response to a normally harmless substance."],
+      ["05", "Autoimmune disease happens when immune responses damage the body's own tissues. Transplants can also trigger rejection unless carefully managed."]
+    ],
+    photoTitle: "The immune system"
+  },
+  {
+    id: "3.2", title: "Body bugs", subtitle: "Microbes and the human body", image: 10, pages: "PHOTOS 10–23",
+    intro: "The human body is an ecosystem. Many microbes support health, while some cause disease; antibiotics and resistance affect this balance.",
+    notes: [
+      ["01", "Bacteria, archaea, fungi and viruses are different kinds of microbes. Viruses are not cells and need host cells to reproduce."],
+      ["02", "The microbiome is the community of microbes living in a particular environment, such as the gut, mouth or skin."],
+      ["03", "Many microbes help digest food, make useful compounds, and compete with harmful organisms. Their effects depend on the species and context."],
+      ["04", "Antibiotics act against bacteria, not viruses. Overuse creates selection pressure that allows resistant bacteria to become more common."],
+      ["05", "Superbugs such as MRSA can resist multiple antibiotics. Prevention, careful prescribing and infection control help limit their spread."]
+    ],
+    photoTitle: "Body bugs: the human microbiome"
+  }
+];
+const bookUnits = [...units, ...unit2Chapters, ...unit3Chapters];
 
-const questions = [
+let questions = [/*
   {unit:"1.1", q:"How can slow movement in Earth's mantle eventually change the position of continents?", options:["Heat-driven currents help move Earth's plates","The liquid outer core directly pushes each continent","Air pressure moves the continental crust","The inner core expands every season"], answer:0, explanation:"Slow currents carry heat through the mantle. The moving plates above them carry the continents."},
   {unit:"1.1", q:"Which statement correctly describes Earth's core?", options:["The inner core is liquid and makes the weather","The outer core is liquid; the inner core is solid","The mantle is the thin outer shell","The crust is the hottest, deepest layer"], answer:1, explanation:"The outer core is liquid, while the inner core is solid. The crust is Earth's outer layer."},
   {unit:"1.1", q:"Which order best explains how Earth formed and developed its layers?", options:["Cooling, then collisions, then growth","Collisions and growth, then heating, then cooling and layering","Greenhouse effect, then the core, then collisions","Moving plates, then the formation of the Solar System"], answer:1, explanation:"Early collisions and growth heated Earth. As it cooled, its materials separated into layers."},
@@ -227,7 +253,62 @@ const questions = [
   {unit:"2", section:"2.5", q:"Why is melanin only partial protection from the Sun?", options:["Some UV can still reach and damage skin cells","Melanin is found only in the hair","Melanin blocks visible light but not UV","The body removes all melanin after one hour"], answer:0, explanation:"Melanin absorbs some UV but does not prevent all radiation from reaching skin cells."},
   {unit:"2", section:"2.5", q:"Which plan best reduces UV exposure during a long day outside?", options:["Use shade, protective clothing and sunscreen","Rely only on a tan from earlier in the day","Avoid water but stay in direct sunlight","Wear sunglasses but leave all skin uncovered"], answer:0, explanation:"Using several forms of protection together reduces the amount of UV reaching the skin."},
   {unit:"2", section:"2.5", q:"Which statement best explains why a body's natural tanning response is not enough protection?", options:["Melanin absorbs some UV, but it cannot prevent all UV damage","A tan means the skin has stopped making melanin","Tanning blocks all UV from reaching DNA","Melanin only protects the skin from cold"], answer:0, explanation:"Melanin offers some protection, but UV can still reach skin cells and damage their DNA."}
-];
+*/];
+
+let unit3Questions = [/*
+  {unit:"3.1",q:"Explain why the immune system needs both rapid general defences and slower, targeted defences.",answer:"Innate defences act quickly and broadly, while adaptive immunity targets particular antigens and can form memory cells for a faster later response.",criteria:[["innate","general","broad"],["adaptive","specific","target"],["memory","remember","faster later"]],explanation:"A complete comparison connects rapid, broad innate responses with targeted adaptive responses and immune memory."},
+  {unit:"3.1",q:"How do physical barriers reduce the chance that an infection will begin, and what happens if a pathogen gets past them?",answer:"Barriers such as skin and mucus block entry; if pathogens pass them, innate immune responses such as inflammation and immune cells respond.",criteria:[["skin","barrier","mucus"],["pathogen","germ","microbe"],["innate","inflammation","immune cell"]],explanation:"Barriers help prevent entry; innate responses act when pathogens get beyond them."},
+  {unit:"3.1",q:"Distinguish an antigen from an antibody and explain how they interact.",answer:"An antigen is a molecule recognised as a target; an antibody is a protein that binds a matching antigen.",criteria:[["antigen","target"],["antibody","protein"],["bind","match","recognise"]],explanation:"Antibodies are made to bind particular antigens; the two terms are not interchangeable."},
+  {unit:"3.1",q:"Describe how B cells contribute to a targeted immune response.",answer:"B cells recognise specific antigens and can develop into cells that produce matching antibodies; some become memory cells.",criteria:[["b cell","b-cell","lymphocyte"],["antibody","antibodies"],["memory","specific antigen","matching antigen"]],explanation:"B cells contribute through antigen-specific antibodies and, in some cases, immune memory."},
+  {unit:"3.1",q:"Compare the roles of helper T cells and cytotoxic T cells.",answer:"Helper T cells coordinate or activate other immune cells, while cytotoxic T cells kill infected or abnormal body cells.",criteria:[["helper t","coordinate","activate"],["cytotoxic","killer t"],["infected cell","abnormal cell","kill"]],explanation:"Helper T cells coordinate responses; cytotoxic T cells kill infected or abnormal cells."},
+  {unit:"3.1",q:"Why can a later exposure to a previously encountered pathogen produce a faster response?",answer:"Adaptive immunity can leave memory cells that recognise the pathogen's antigens and respond more quickly on re-exposure.",criteria:[["adaptive","memory cell","memory cells"],["antigen","recognise","recognize"],["faster","quickly","second exposure","re-exposure"]],explanation:"Memory cells help the adaptive system recognise a familiar antigen and respond faster."},
+  {unit:"3.1",q:"Explain how inflammation can help defend the body, while also causing noticeable symptoms.",answer:"Inflammation brings immune activity and blood flow to affected tissue; this can help fight infection but also cause redness, warmth, swelling or pain.",criteria:[["blood flow","immune cell","immune response"],["infection","pathogen","injury"],["redness","warmth","swelling","pain"]],explanation:"Inflammation supports a local defence response and produces familiar signs such as redness or swelling."},
+  {unit:"3.1",q:"Why is an allergic reaction different from the body's response to a dangerous pathogen?",answer:"An allergy is an immune response to a normally harmless substance, such as pollen, and can involve histamine and symptoms like itching or swelling.",criteria:[["harmless","pollen","allergen"],["immune response","immune system"],["histamine","itch","swelling","allergy"]],explanation:"An allergy mistakenly treats a generally harmless allergen as a threat; histamine can contribute to symptoms."},
+  {unit:"3.1",q:"What is the role of histamine in many allergic symptoms?",answer:"Histamine released during an allergic response affects nearby tissues and blood vessels, contributing to itching, swelling or inflammation.",criteria:[["histamine"],["allergy","allergic","immune response"],["itch","swelling","inflammation","blood vessel"]],explanation:"Histamine is a signalling chemical that contributes to symptoms such as itch and swelling."},
+  {unit:"3.1",q:"Explain why a severe allergic reaction can become dangerous beyond the original contact site.",answer:"A widespread reaction can cause swelling or breathing and circulation problems; severe anaphylaxis needs urgent medical treatment.",criteria:[["widespread","whole body","systemic"],["breathing","airway","circulation","blood pressure"],["anaphylaxis","emergency","urgent"]],explanation:"A severe systemic reaction can impair breathing or circulation and is a medical emergency."},
+  {unit:"3.1",q:"What goes wrong in an autoimmune disease?",answer:"The immune system fails to distinguish self from non-self correctly and attacks the body's own cells or tissues.",criteria:[["immune system","immune response"],["self","own"],["attack","damage","tissue"]],explanation:"Autoimmunity means immune activity is directed against the body's own tissues."},
+  {unit:"3.1",q:"How can an infection trigger an autoimmune response in a susceptible person?",answer:"Immune activation during infection can mistakenly target similar-looking self molecules or expose self-antigens, leading to damage of the body's tissues.",criteria:[["infection","pathogen"],["self antigen","self-antigen","own tissue","similar"],["immune response","attack","damage"]],explanation:"In susceptible people, immune responses associated with infection can become misdirected toward self tissues."},
+  {unit:"3.1",q:"Why can an immune response against insulin-producing cells affect blood-sugar control?",answer:"If immune cells damage insulin-producing pancreatic cells, the body makes too little insulin to regulate blood glucose normally.",criteria:[["pancreas","insulin-producing","beta cell","beta-cell"],["insulin","less insulin"],["blood sugar","blood glucose","glucose"]],explanation:"Damage to insulin-producing cells reduces insulin, disrupting blood-glucose regulation."},
+  {unit:"3.1",q:"Why does the immune system need ways to distinguish self from non-self?",answer:"It must target pathogens or abnormal cells while usually avoiding healthy body tissues; failure can cause infection or autoimmunity.",criteria:[["pathogen","foreign","non-self"],["healthy","own","self"],["autoimmune","attack own","damage tissue"]],explanation:"Correct recognition helps attack threats without damaging healthy self tissues."},
+  {unit:"3.1",q:"Why can a transplanted organ be rejected even when it is healthy?",answer:"The recipient's immune system may recognise donor antigens or tissue markers as foreign and attack the transplanted cells.",criteria:[["transplant","donor organ","donor tissue"],["foreign","different","mismatch"],["immune system","attack","reject"]],explanation:"A recipient can recognise differences in donor tissue as non-self and mount an immune response."},
+  {unit:"3.1",q:"How do tissue matching and immunosuppressant medicines help after transplantation?",answer:"Matching reduces immune-recognition differences, while immunosuppressants reduce the recipient's immune attack; they also increase infection risk.",criteria:[["match","matching","compatible"],["immunosuppress","suppress immune"],["rejection","infection risk","infection"]],explanation:"Matching and immunosuppression reduce rejection, but a suppressed immune system is less able to fight infections."},
+  {unit:"3.1",q:"What is the difference between an immune response to a pathogen and an allergy?",answer:"A pathogen can cause infection and harm; an allergy is an excessive or misdirected response to a normally harmless allergen.",criteria:[["pathogen","infection","germ"],["harmless","allergen","pollen"],["allergy","allergic","overreact","misdirected"]],explanation:"The key distinction is the target: an infection-causing pathogen versus a normally harmless allergen."},
+  {unit:"3.1",q:"Why can the same immune defence protect against infection but also contribute to tissue damage?",answer:"Inflammation and immune cells help remove pathogens, but an excessive, prolonged or misdirected response can harm nearby or self tissues.",criteria:[["pathogen","infection","defend"],["inflammation","immune cell","immune response"],["damage","excessive","misdirected","own tissue"]],explanation:"Protective immune processes can damage tissue when they are too strong, prolonged or aimed incorrectly."},
+  {unit:"3.1",q:"How are antibodies useful, and why are they not a complete defence by themselves?",answer:"Antibodies bind specific antigens and help mark or neutralise threats, but other cells and immune processes are needed to remove infection and coordinate defence.",criteria:[["bind","recognise","match"],["antigen","pathogen"],["other cells","immune system","not alone","coordinate"]],explanation:"Antibodies are one part of a coordinated response, not the entire immune system."},
+  {unit:"3.1",q:"Why might a virus-infected body cell become a target for cytotoxic T cells?",answer:"The infected cell can display viral antigens, allowing cytotoxic T cells to recognise and destroy it before it produces more virus.",criteria:[["virus","viral"],["antigen","display","recognise"],["cytotoxic t","kill","destroy","infected cell"]],explanation:"Cytotoxic T cells can recognise infected cells and kill them, limiting viral production."},
+  {unit:"3.1",q:"How can immune memory make vaccination useful without requiring the full disease first?",answer:"A vaccine exposes the immune system to a safe form or part of an antigen, helping create memory cells so later exposure triggers a faster response.",criteria:[["vaccine","vaccination"],["antigen","safe form","part"],["memory","faster response","later exposure"]],explanation:"Vaccination trains adaptive immune memory so a later encounter can prompt a faster defence."},
+  {unit:"3.1",q:"What is the difference between innate and adaptive immunity in how they recognise threats?",answer:"Innate immunity uses broad patterns and responds quickly; adaptive immunity recognises particular antigens and can build specific memory.",criteria:[["innate","broad","general"],["adaptive","specific","particular antigen"],["memory","quick","rapid"]],explanation:"Innate defence is rapid and broad; adaptive defence is antigen-specific and can form memory."},
+  {unit:"3.1",q:"Why can suppressing the immune system help one condition but create another risk?",answer:"It can reduce harmful immune attacks, such as transplant rejection or autoimmunity, but also makes infections easier to acquire or harder to control.",criteria:[["reduce","suppress","prevent"],["rejection","autoimmune","immune attack"],["infection","pathogen","less able to fight"]],explanation:"Immunosuppression can control harmful responses but lowers protection against infection."},
+  {unit:"3.1",q:"Explain why allergy symptoms do not by themselves prove that a substance is an infectious pathogen.",answer:"Allergens can be harmless substances that trigger immune signalling such as histamine; symptoms reflect the response, not proof of infection.",criteria:[["harmless","allergen","pollen"],["histamine","immune response","immune reaction"],["not infection","not pathogen","symptom","response"]],explanation:"Symptoms can result from an immune reaction to a harmless allergen and do not establish infection."},
+  {unit:"3.1",q:"Describe a cause-and-effect chain linking a pathogen's entry to an adaptive immune response.",answer:"A pathogen crosses a barrier, immune cells detect its antigens, and adaptive B or T cells respond specifically; memory cells may remain afterward.",criteria:[["barrier","enter","entry"],["antigen","detect","recognise"],["b cell","t cell","adaptive"],["memory"]],explanation:"The chain runs from entry and antigen recognition to a targeted B- or T-cell response and possible memory."},
+  {unit:"3.2",q:"What does the word microbiome refer to, and why can it change from one body site to another?",answer:"A microbiome is the community of microbes in an environment; the gut, mouth and skin have different conditions and therefore different communities.",criteria:[["community","microbes","microorganisms"],["environment","ecosystem","body site"],["gut","mouth","skin","different conditions"]],explanation:"Microbiomes are communities shaped by their environment, so different body sites host different microbes."},
+  {unit:"3.2",q:"Why is it inaccurate to describe all bacteria in the body as harmful?",answer:"Many bacteria are harmless or beneficial, helping with digestion, useful compounds or competition against pathogens; effects depend on species and context.",criteria:[["not all","many","beneficial","helpful"],["digestion","nutrient","compound","compete"],["pathogen","context","species"]],explanation:"Many bacteria contribute to normal body functions; whether a microbe is harmful depends on its identity and setting."},
+  {unit:"3.2",q:"Give two ways a healthy gut microbial community can support its human host.",answer:"Gut microbes can help break down food or make useful compounds, and they can compete with harmful microbes or support immune development.",criteria:[["digest","break down food","food"],["compound","vitamin","nutrient"],["compete","pathogen","immune"]],explanation:"Examples include helping with digestion, producing useful compounds, competing with pathogens and supporting immune development."},
+  {unit:"3.2",q:"How can the same microbe be helpful in one setting but harmful in another?",answer:"Its effect depends on its species, location, abundance and the host's condition; a normally harmless organism can cause disease if it reaches another site or grows excessively.",criteria:[["location","site","where"],["abundance","overgrow","too many"],["host","condition","disease","harmful"]],explanation:"Microbial effects depend on context, including location, abundance and host health."},
+  {unit:"3.2",q:"Compare bacteria, fungi, archaea and viruses as types of microbes.",answer:"Bacteria and archaea are distinct single-celled groups; fungi are a separate group of organisms, while viruses are non-cellular and reproduce using host cells.",criteria:[["bacteria","bacterial"],["archaea","fungi"],["virus","non-cellular","not cells"],["host cell","host cells"]],explanation:"These groups are not interchangeable; viruses are non-cellular and rely on host cells to reproduce."},
+  {unit:"3.2",q:"Why are viruses usually not classified as living cells, and how do they reproduce?",answer:"Viruses lack cellular structure and cannot reproduce independently; they use a host cell's machinery to make copies.",criteria:[["not cells","non-cellular","lack cells"],["host cell","host"],["reproduce","copies","replicate","machinery"]],explanation:"Viruses do not reproduce on their own; they use host-cell machinery."},
+  {unit:"3.2",q:"How can bacteriophages affect bacteria, and why does that not make them ordinary bacteria?",answer:"Bacteriophages are viruses that infect bacteria and use bacterial cells to reproduce; they are not bacterial cells themselves.",criteria:[["bacteriophage","phage"],["virus","infect"],["bacteria","bacterial cell"],["not bacteria","host cell","reproduce"]],explanation:"A bacteriophage is a virus that infects bacteria, not a kind of bacterium."},
+  {unit:"3.2",q:"Why can loss of microbial diversity sometimes make an ecosystem less resilient?",answer:"If many microbial types are lost, fewer roles or alternative species remain to maintain functions and limit harmful organisms when conditions change.",criteria:[["diversity","different species","microbes"],["roles","functions","balance"],["resilient","change","harmful"]],explanation:"Diverse communities can provide overlapping functions and resist disruption better than depleted communities."},
+  {unit:"3.2",q:"Why does the label 'good microbe' or 'bad microbe' need context?",answer:"A microbe's effect can change with its location, amount and host; one may support normal functions in one place but cause disease elsewhere or when overgrown.",criteria:[["location","place","site"],["amount","abundance","overgrow"],["host","disease","helpful","harmful"]],explanation:"Microbes cannot always be classified as simply good or bad; their effects depend on context."},
+  {unit:"3.2",q:"Why do antibiotics not cure illnesses caused only by viruses?",answer:"Antibiotics target bacterial structures or processes, while viruses reproduce inside host cells and do not have those bacterial targets.",criteria:[["bacteria","bacterial"],["target","structure","process"],["virus","host cell","not bacteria"]],explanation:"Antibiotics act on bacterial targets, which viruses do not possess."},
+  {unit:"3.2",q:"Explain how antibiotic use can make a resistant bacterial population more common without deliberately changing each bacterium.",answer:"Some bacteria already carry resistance variations; antibiotics kill susceptible bacteria more readily, leaving resistant survivors to reproduce and pass resistance on.",criteria:[["variation","already resistant","resistance gene"],["susceptible","sensitive","kill"],["survive","reproduce","pass","spread"]],explanation:"Antibiotics select among existing variation: resistant survivors reproduce and increase in frequency."},
+  {unit:"3.2",q:"Why is antibiotic overuse described as a selection pressure?",answer:"Frequent or unnecessary exposure gives resistant bacteria a survival advantage over susceptible ones, so resistance becomes more common.",criteria:[["unnecessary","overuse","frequent"],["resistant","resistance"],["survive","advantage","more common","selection"]],explanation:"Overuse favours resistant bacteria because susceptible ones are more likely to be removed."},
+  {unit:"3.2",q:"Describe two ways bacteria can resist an antibiotic.",answer:"Bacteria may destroy or modify a drug with enzymes, change the drug's target, reduce drug entry or pump it out.",criteria:[["enzyme","destroy","modify"],["target","change","mutation"],["pump","efflux","entry","block"]],explanation:"Resistance mechanisms include drug-destroying enzymes, altered targets, reduced entry and efflux pumps."},
+  {unit:"3.2",q:"What makes a bacterium such as MRSA a 'superbug'?",answer:"MRSA is a strain of Staphylococcus aureus resistant to methicillin and often other antibiotics, making infections harder to treat.",criteria:[["mrsa","staphylococcus aureus"],["methicillin","antibiotic"],["resistant","harder to treat","multiple"]],explanation:"MRSA resists methicillin and can resist other drugs, narrowing treatment options."},
+  {unit:"3.2",q:"Why are antibiotic-resistant infections especially concerning in hospitals?",answer:"Hospitals have vulnerable patients, frequent antibiotic use and close contact, which can favour resistant microbes and allow them to spread.",criteria:[["vulnerable","patient","ill"],["antibiotic use","selection","resistance"],["spread","contact","hospital"]],explanation:"Vulnerability, selection pressure and opportunities for transmission combine in healthcare settings."},
+  {unit:"3.2",q:"How can infection-control practices slow the spread of resistant bacteria without directly killing them?",answer:"Hand hygiene, cleaning, protective equipment and isolating contagious patients reduce transmission between people and contaminated surfaces.",criteria:[["hand","hygiene","wash"],["clean","surface","equipment"],["transmission","spread","isolate"]],explanation:"Infection control interrupts routes of transmission and reduces opportunities for resistant bacteria to spread."},
+  {unit:"3.2",q:"Why can antibiotics disrupt helpful microbes as well as disease-causing bacteria?",answer:"Antibiotics can affect susceptible bacteria beyond the pathogen, reducing helpful members of the microbiome and disturbing its balance.",criteria:[["helpful","beneficial","normal"],["microbiome","gut bacteria","microbes"],["balance","disrupt","kill"]],explanation:"Antibiotics may affect non-target susceptible bacteria and change the microbial community."},
+  {unit:"3.2",q:"How might a disrupted microbiome make it easier for a harmful microbe to grow?",answer:"If helpful microbes that compete for space or resources are reduced, a pathogen may face less competition and expand.",criteria:[["helpful microbes","beneficial bacteria","normal bacteria"],["compete","competition","resources"],["pathogen","harmful","grow","expand"]],explanation:"Removing competitors can create an opportunity for a harmful organism to increase."},
+  {unit:"3.2",q:"Why is it scientifically wrong to say that an individual bacterium becomes resistant because it 'tries' to survive treatment?",answer:"Resistance is not a deliberate choice; inherited variation or mutations allow some bacteria to survive, and treatment selects those survivors.",criteria:[["not deliberate","not choose","not try","variation","mutation"],["survive","resistant"],["selection","reproduce","inherit","pass on"]],explanation:"Resistance spreads through variation and natural selection, not through a bacterium deciding to adapt."},
+  {unit:"3.2",q:"Explain why preventing infection can also help limit antibiotic resistance.",answer:"Fewer infections mean fewer antibiotic courses are needed and fewer resistant bacteria are selected or transmitted.",criteria:[["prevent","fewer infection"],["less antibiotic","fewer antibiotic","use"],["resistance","selection","spread"]],explanation:"Prevention reduces both antibiotic exposure and opportunities for resistant microbes to circulate."},
+  {unit:"3.2",q:"How can bacteria transfer resistance to later generations?",answer:"Resistant bacteria reproduce and pass resistance genes to their offspring; some bacteria can also exchange genes with other bacteria.",criteria:[["reproduce","offspring","generation"],["resistance gene","gene","inherited"],["exchange","transfer","other bacteria"]],explanation:"Resistance can be inherited during reproduction and, in some cases, shared between bacteria."},
+  {unit:"3.2",q:"What is meningitis, and why can it become an emergency?",answer:"Meningitis is inflammation of the membranes around the brain and spinal cord, sometimes caused by infection; it can progress rapidly and needs urgent medical assessment.",criteria:[["membrane","meninges","brain and spinal cord"],["inflammation","infection"],["urgent","emergency","rapid","medical"]],explanation:"Meningitis affects the protective membranes around the brain and spinal cord and can become serious quickly."},
+  {unit:"3.2",q:"Why should suspected meningitis symptoms not be treated as proof of a particular microbe?",answer:"Symptoms such as fever, severe headache, stiff neck or light sensitivity can indicate meningitis, but diagnosis is needed to identify the cause and treatment.",criteria:[["fever","headache","stiff neck","light sensitivity"],["symptom","not prove","diagnosis"],["cause","bacteria","virus","treatment"]],explanation:"Symptoms raise concern but do not by themselves identify the organism; urgent clinical diagnosis is needed."},
+  {unit:"3.2",q:"How does the idea of the body as an ecosystem change the way we think about health?",answer:"Health depends not only on individual pathogens but also on interactions among host, microbes and environment; disrupting the community can affect normal functions.",criteria:[["ecosystem","community","microbiome"],["interaction","host","environment"],["balance","function","disrupt"]],explanation:"The ecosystem view focuses on relationships among the body, microbes and surroundings, not only individual germs."},
+  {unit:"3.2",q:"Why can the mouth microbiome provide evidence about a person's past as well as present health?",answer:"Microbial communities and their traces can persist in dental plaque or ancient remains, offering clues about diet, disease and past populations.",criteria:[["mouth","oral","dental","teeth"],["microbe","microbiome","plaque"],["past","ancient","diet","disease","population"]],explanation:"Oral microbes and preserved traces can reveal information about diet, disease and earlier populations."}
+*/];
+questions = window.fieldnotesQuestionBank.filter(item => !item.unit.startsWith("3."));
+unit3Questions = window.fieldnotesQuestionBank.filter(item => item.unit.startsWith("3."));
 
 const pageMap = {1:33,2:32,3:31,4:30,5:29,6:28,7:27,8:26,9:25,10:24,11:23,12:22,13:21,14:20,15:19,16:18,17:17,18:16,19:15,20:14,21:13,22:12,23:11,24:10,25:9,26:7,27:6,28:5,29:4,30:3,31:2,32:1};
 const pageTitles = {
@@ -240,6 +321,7 @@ const pageTitles = {
   30:"Giant prehistoric arthropods",31:"Prehistoric giants",32:"The megalodon",33:"Why do camels have humps?"
 };
 const imageName = (n, unit = "1") => {
+  if (unit === "3" || unit.startsWith("3.")) return `unit3/photo_${n}_2026-12-03_22-03-12.jpg`;
   if (unit === "2" || unit.startsWith("2.")) {
     const timestamp = n <= 17 ? "2026-12-02_20-44-46" : "2026-12-02_20-44-47";
     return `unit2/photo_${n}_${timestamp}.jpg`;
@@ -286,19 +368,27 @@ function renderBookTabs() {
 }
 function renderBook() {
   const unit = bookUnits.find(item => item.id === activeUnit);
-  const sourceLabel = unit.id.startsWith("2.") ? `UNIT 2 · PHOTO ${String(unit.image).padStart(2,"0")}` : `PAGE ${pageMap[unit.image]}`;
+  const sourceLabel = unit.id.startsWith("2.") || unit.id.startsWith("3.")
+    ? `UNIT ${unit.id[0]} · PHOTO ${String(unit.image).padStart(2,"0")}`
+    : `PAGE ${pageMap[unit.image]}`;
   document.getElementById("bookContent").innerHTML = `
     <div class="book-photo"><img src="${imageName(unit.image, unit.id)}" alt="${sourceLabel}: ${unit.photoTitle}"><div class="book-photo-caption"><span>VISUAL SOURCE · ${sourceLabel}</span><b>${unit.photoTitle}</b></div></div>
     <article class="book-notes"><div class="chapter-kicker">UNIT ${unit.id} / ${unit.pages}</div><h3>${unit.subtitle}</h3><p class="chapter-intro">${unit.intro}</p>
       <div class="note-list">${unit.notes.map(([number,text]) => `<div class="note-item"><span>${number}</span><p>${text}</p></div>`).join("")}</div>
-      <div class="source-note">A CLEAR, ORIGINAL SUMMARY BASED ON YOUR PHOTOS. Unit 2 photo groups follow the visible chapter headings.</div>
+      <div class="source-note">A CLEAR, ORIGINAL SUMMARY BASED ON YOUR PHOTOS.</div>
     </article>`;
 }
 
 function renderQuizSelect() {
   const unit1Count = questions.filter(item => item.unit.startsWith("1.")).length;
   const unit2Count = questions.filter(item => item.unit === "2").length;
-  document.getElementById("quizUnit").innerHTML = `<option value="all">All questions · ${questions.length}</option><option value="1">Unit 1 full test · ${unit1Count} questions</option><option value="2">Unit 2 full test · ${unit2Count} questions</option>` + units.map(unit => `<option value="${unit.id}">${unit.id} · ${unit.title}</option>`).join("");
+  const unit3Count = unit3Questions.length;
+  document.getElementById("quizUnit").innerHTML =
+    `<option value="all">All units · ${questions.length + unit3Count} written questions</option>` +
+    `<option value="1">Unit 1 full test · ${unit1Count} written questions</option>` +
+    `<option value="2">Unit 2 full test · ${unit2Count} written questions</option>` +
+    `<option value="3">Unit 3 full test · ${unit3Count} written questions</option>` +
+    [...units, ...unit2Chapters, ...unit3Chapters].map(unit => `<option value="${unit.id}">${unit.id} · ${unit.title}</option>`).join("");
 }
 function shuffle(items) {
   const shuffledItems = [...items];
@@ -311,12 +401,16 @@ function shuffle(items) {
 function startQuiz() {
   const selected = document.getElementById("quizUnit").value;
   const pool = selected === "all"
-    ? [...questions]
+    ? [...questions, ...unit3Questions]
     : selected === "1"
       ? questions.filter(item => item.unit.startsWith("1."))
       : selected === "2"
         ? questions.filter(item => item.unit === "2")
-        : questions.filter(item => item.unit === selected);
+        : selected === "3"
+          ? [...unit3Questions]
+          : selected.startsWith("3.")
+            ? unit3Questions.filter(item => item.unit === selected)
+            : questions.filter(item => item.unit === selected || item.section === selected);
   deck = shuffle(pool);
   questionIndex = 0;
   score = 0;
@@ -333,10 +427,28 @@ function renderQuestion() {
   }
   answered = false;
   const item = deck[questionIndex];
-  const options = shuffle(item.options.map((text,index) => ({text,index})));
-  const questionId = `${item.unit}-${questions.indexOf(item)}`;
-  const previouslyReviewed = reviewed.has(questionId);
+  const isWritten = Array.isArray(item.criteria);
+  const itemIndex = questions.includes(item) ? questions.indexOf(item) : unit3Questions.indexOf(item);
+  const questionId = `${item.unit}-${itemIndex}`;
+  const previouslyReviewed = reviewedWritten.has(questionId);
   const unitLabel = item.section ? `UNIT ${item.unit} · SECTION ${item.section}` : `UNIT ${item.unit}`;
+  if (isWritten) {
+    card.innerHTML = `<div class="quiz-meta"><span><strong>${unitLabel}</strong> · QUESTION ${questionIndex + 1} OF ${deck.length}</span><span>${previouslyReviewed ? "REVIEW" : "NEW QUESTION"}</span></div>
+      <div class="quiz-progress"><i style="width:${questionIndex / deck.length * 100}%"></i></div>
+      <h3 class="question-text">${item.q}</h3>
+      <label class="written-answer-label" for="writtenAnswer">WRITE YOUR ANSWER IN ENGLISH</label>
+      <textarea class="written-answer" id="writtenAnswer" rows="5" placeholder="Explain your reasoning in your own words..."></textarea>
+      <p class="written-answer-help">Exact wording is not required. Equivalent words are accepted when your answer includes the book's key facts.</p>
+      <div class="answer-feedback" id="answerFeedback" aria-live="polite"></div>
+      <div class="quiz-footer"><span>OPEN RESPONSE · ${previouslyReviewed ? "PRACTICE AGAIN" : "WRITE AND SUBMIT"}</span><div class="written-actions"><button class="button button-outline" id="submitAnswer" disabled>Check answer</button><button class="next-button" id="nextQuestion" disabled>${questionIndex === deck.length - 1 ? "See results →" : "Next question →"}</button></div></div>`;
+    const textarea = document.getElementById("writtenAnswer");
+    const submitButton = document.getElementById("submitAnswer");
+    textarea.addEventListener("input", () => { submitButton.disabled = textarea.value.trim().length < 8 || answered; });
+    submitButton.addEventListener("click", () => checkWrittenAnswer(textarea.value, item, questionId));
+    document.getElementById("nextQuestion").addEventListener("click", () => { questionIndex++; renderQuestion(); });
+    return;
+  }
+  const options = shuffle(item.options.map((text,index) => ({text,index})));
   card.innerHTML = `<div class="quiz-meta"><span><strong>${unitLabel}</strong> · QUESTION ${questionIndex + 1} OF ${deck.length}</span><span>${previouslyReviewed ? "REVIEW" : "NEW QUESTION"}</span></div>
     <div class="quiz-progress"><i style="width:${questionIndex / deck.length * 100}%"></i></div>
     <h3 class="question-text">${item.q}</h3>
@@ -345,6 +457,91 @@ function renderQuestion() {
     <div class="quiz-footer"><span>THINK IT THROUGH — THEN CHOOSE</span><button class="next-button" id="nextQuestion" disabled>${questionIndex === deck.length - 1 ? "See results →" : "Next question →"}</button></div>`;
   card.querySelectorAll(".answer-option").forEach(button => button.addEventListener("click", () => selectAnswer(Number(button.dataset.answer), item, questionId)));
   document.getElementById("nextQuestion").addEventListener("click", () => { questionIndex++; renderQuestion(); });
+}
+function checkWrittenAnswer(response, item, questionId) {
+  if (answered) return;
+  const normalized = normalizeAnswer(response);
+  const matched = item.criteria.filter(group => group.some(term => matchesAnswerTerm(normalized, term)));
+  const required = Math.min(item.criteria.length, Math.max(2, Math.ceil(item.criteria.length * 0.6)));
+  const correct = matched.length >= required;
+  answered = true;
+  reviewedWritten.add(questionId);
+  localStorage.setItem("fieldnotes-written-reviewed", JSON.stringify([...reviewedWritten]));
+  if (correct) {
+    score++;
+    correctTotal++;
+    localStorage.setItem("fieldnotes-correct", String(correctTotal));
+  }
+  const missing = item.criteria.filter(group => !group.some(term => matchesAnswerTerm(normalized, term))).map(group => group[0]);
+  const feedback = document.getElementById("answerFeedback");
+  feedback.classList.toggle("wrong", !correct);
+  feedback.innerHTML = `<strong>${correct ? "Accepted — good explanation." : "Not quite yet."}</strong> Matched ${matched.length} of ${item.criteria.length} key ideas. ${correct ? "" : `Review: ${missing.join(", ")}. `}<br><span class="model-answer"><b>One strong answer:</b> ${item.answer}</span>`;
+  document.getElementById("submitAnswer").disabled = true;
+  document.getElementById("nextQuestion").disabled = false;
+  updateProgress();
+}
+function normalizeAnswer(text) {
+  return text.toLowerCase().replace(/[-–—]/g, " ").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+}
+const answerSynonyms = [
+  ["outer", "outside", "external", "exterior"],
+  ["below", "under", "beneath"],
+  ["layer", "shell"],
+  ["solid", "hard", "firm"],
+  ["liquid", "fluid"],
+  ["current", "stream", "flow"],
+  ["heat", "warmth", "thermal", "hot", "warm"],
+  ["air", "atmosphere"],
+  ["absorb", "take in"],
+  ["send back", "return", "give back"],
+  ["sunlight", "sun light", "sun rays"],
+  ["pollution", "contamination"],
+  ["acid rain", "acidic rain", "acidic precipitation"],
+  ["microbe", "microorganism", "germ"],
+  ["bacteria", "bacterium"],
+  ["fungi", "fungus"],
+  ["colour", "color"],
+  ["mould", "mold"],
+  ["oesophagus", "esophagus", "food pipe"],
+  ["rectum", "lower bowel"],
+  ["swell", "swelling"],
+  ["damage", "harm"],
+  ["defence", "defense", "protection"],
+  ["spread", "transmit"],
+  ["common", "more frequent"],
+  ["energy", "fuel"]
+];
+function answerWordForms(word) {
+  const forms = new Set([word]);
+  if (word.length > 4 && word.endsWith("ies")) forms.add(`${word.slice(0, -3)}y`);
+  if (word.length > 5 && word.endsWith("ly")) forms.add(word.slice(0, -2));
+  if (word.length > 4 && word.endsWith("ing")) {
+    forms.add(word.slice(0, -3));
+    forms.add(`${word.slice(0, -3)}e`);
+  }
+  if (word.length > 4 && word.endsWith("er")) forms.add(word.slice(0, -2));
+  if (word.length > 5 && word.endsWith("est")) forms.add(word.slice(0, -3));
+  if (word.length > 3 && word.endsWith("ed")) {
+    forms.add(word.slice(0, -2));
+    forms.add(`${word.slice(0, -1)}`);
+  }
+  if (word.length > 3 && word.endsWith("s") && !word.endsWith("ss")) forms.add(word.slice(0, -1));
+  return forms;
+}
+function answerWordsMatch(responseWord, expectedWord) {
+  const responseForms = answerWordForms(responseWord);
+  const expectedForms = answerWordForms(expectedWord);
+  if ([...responseForms].some(word => expectedForms.has(word))) return true;
+  return answerSynonyms.some(group => {
+    const expanded = group.flatMap(term => normalizeAnswer(term).split(" "));
+    return [...responseForms].some(word => expanded.some(alias => answerWordForms(alias).has(word))) &&
+      [...expectedForms].some(word => expanded.some(alias => answerWordForms(alias).has(word)));
+  });
+}
+function matchesAnswerTerm(response, term) {
+  const termWords = normalizeAnswer(term).split(" ").filter(Boolean);
+  const responseWords = response.split(" ");
+  return termWords.every(expectedWord => responseWords.some(responseWord => answerWordsMatch(responseWord, expectedWord)));
 }
 function selectAnswer(choice, item, questionId) {
   if (answered) return;
@@ -370,10 +567,11 @@ function selectAnswer(choice, item, questionId) {
   updateProgress();
 }
 function updateProgress() {
-  const max = questions.length;
-  const percent = Math.min(100, Math.round(reviewed.size / max * 100));
+  const max = questions.length + unit3Questions.length;
+  const completed = reviewedWritten.size;
+  const percent = Math.min(100, Math.round(completed / max * 100));
   document.getElementById("progressBar").style.width = `${percent}%`;
-  document.getElementById("progressLabel").textContent = `${reviewed.size} / ${max}`;
+  document.getElementById("progressLabel").textContent = `${completed} / ${max}`;
 }
 
 function groupForPhoto(n) {
@@ -391,8 +589,11 @@ function groupForUnit2Photo(n) {
   if (n <= 27) return "2.4";
   return "2.5";
 }
+function groupForUnit3Photo(n) {
+  return n <= 9 ? "3.1" : "3.2";
+}
 function renderGalleryFilters() {
-  const filters = [{id:allFilter,label:"All photos · 60"},...bookUnits.map(unit => ({id:unit.id,label:`${unit.id} ${unit.title}`}))];
+  const filters = [{id:allFilter,label:"All photos · 83"},...bookUnits.map(unit => ({id:unit.id,label:`${unit.id} ${unit.title}`}))];
   const host = document.getElementById("galleryFilters");
   host.innerHTML = filters.map(filter => `<button class="filter-pill${filter.id === currentFilter ? " active" : ""}" data-filter="${filter.id}">${filter.label}</button>`).join("");
   host.querySelectorAll(".filter-pill").forEach(button => button.addEventListener("click", () => {
@@ -411,6 +612,10 @@ function renderGallery() {
     ...Array.from({length:28},(_,index) => {
       const number = index + 1;
       return {number, sourceUnit:"2", group:groupForUnit2Photo(number), title:unit2PhotoTitles[number], label:`UNIT 2 · PHOTO ${String(number).padStart(2,"0")}`};
+    }),
+    ...Array.from({length:23},(_,index) => {
+      const number = index + 1;
+      return {number, sourceUnit:"3", group:groupForUnit3Photo(number), title:unit3PhotoTitles[number], label:`UNIT 3 · PHOTO ${String(number).padStart(2,"0")}`};
     })
   ].filter(photo => {
     const query = galleryQuery.trim().toLowerCase();
@@ -422,19 +627,24 @@ function renderGallery() {
     return;
   }
   grid.innerHTML = photos.map(photo => {
-    return `<button class="gallery-card" data-photo="${photo.number}" data-photo-unit="${photo.sourceUnit}" aria-label="Open ${photo.sourceUnit === "2" ? "Unit 2 " : ""}photo ${photo.number}: ${photo.title}"><img loading="lazy" src="${imageName(photo.number, photo.sourceUnit)}" alt="${photo.title}"><span class="gallery-card-copy"><b>${photo.title}</b><span>${photo.label}</span></span></button>`;
+    return `<button class="gallery-card" data-photo="${photo.number}" data-photo-unit="${photo.sourceUnit}" aria-label="Open Unit ${photo.sourceUnit} photo ${photo.number}: ${photo.title}"><img loading="lazy" src="${imageName(photo.number, photo.sourceUnit)}" alt="${photo.title}"><span class="gallery-card-copy"><b>${photo.title}</b><span>${photo.label}</span></span></button>`;
   }).join("");
   grid.querySelectorAll(".gallery-card").forEach(button => button.addEventListener("click", () => openPhoto(Number(button.dataset.photo), button.dataset.photoUnit)));
 }
 function openPhoto(number, sourceUnit) {
   const image = document.getElementById("dialogImage");
-  const isUnit2 = sourceUnit === "2";
-  const title = isUnit2 ? unit2PhotoTitles[number] : pageTitles[pageMap[number]] || "PreToefl 2 page";
+  const title = sourceUnit === "3"
+    ? unit3PhotoTitles[number]
+    : sourceUnit === "2"
+      ? unit2PhotoTitles[number]
+      : pageTitles[pageMap[number]] || "PreToefl 2 page";
   image.src = imageName(number, sourceUnit);
   image.alt = title;
-  document.getElementById("dialogCaption").textContent = isUnit2
-    ? `${title} · UNIT 2 PHOTO ${number} / 28`
-    : `${title} · PHOTO ${number} / 32 · PAGE ${pageMap[number]}`;
+  document.getElementById("dialogCaption").textContent = sourceUnit === "3"
+    ? `${title} · UNIT 3 PHOTO ${number} / 23`
+    : sourceUnit === "2"
+      ? `${title} · UNIT 2 PHOTO ${number} / 28`
+      : `${title} · PHOTO ${number} / 32 · PAGE ${pageMap[number]}`;
   document.getElementById("imageDialog").showModal();
 }
 
@@ -445,6 +655,20 @@ document.getElementById("closeDialog").addEventListener("click", () => document.
 document.getElementById("imageDialog").addEventListener("click", event => {
   if (event.target === document.getElementById("imageDialog")) document.getElementById("imageDialog").close();
 });
+const reviewedWritten = new Set(JSON.parse(localStorage.getItem("fieldnotes-written-reviewed") || "[]"));
+const unit3PhotoTitles = {
+  1:"The immune system",2:"Allergies and immune defences",3:"Adaptive immunity",4:"Antibodies and immune cells",
+  5:"Viruses and immune responses",6:"Autoimmune disease",7:"The autoimmune response",8:"Antibiotic resistance",
+  9:"How antibiotics work",10:"Body bugs",11:"The human microbiome",12:"Microbes and the body",
+  13:"Bacteria, archaea, fungi and viruses",14:"The good and the bad",15:"Microbes in the gut",
+  16:"Microbes across the body",17:"Ancient mouth microbes",18:"The rise of superbugs",
+  19:"Types of superbug",20:"How resistance spreads",21:"Antibiotic resistance mechanisms",
+  22:"Superbugs in hospitals",23:"Meningitis"
+};
+document.getElementById("topicCount").textContent = String(bookUnits.length);
+document.getElementById("questionCount").textContent = String(questions.length + unit3Questions.length);
+document.getElementById("photoCount").textContent = "83";
+document.getElementById("navPhotoCount").textContent = "83";
 renderBookTabs();
 renderBook();
 renderQuizSelect();

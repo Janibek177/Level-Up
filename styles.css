@@ -97,6 +97,13 @@ button { color: inherit; }
 .quiz-progress i { display: block; height: 100%; background: var(--green); transition: width .25s; }
 .question-text { max-width: 680px; margin: 0 0 21px; font: 500 24px/1.35 var(--serif); }
 .answer-list { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.written-answer-label { display: block; margin-bottom: 8px; color: var(--muted); font: 9px var(--mono); letter-spacing: .08em; }
+.written-answer { display: block; width: 100%; min-height: 120px; resize: vertical; padding: 13px 14px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 13px; line-height: 1.6; outline-color: var(--green); }
+.written-answer::placeholder { color: #9a9f95; }
+.written-answer-help { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.written-actions { display: flex; gap: 8px; align-items: center; }
+.written-actions .button-outline:disabled { color: #92988d; cursor: not-allowed; }
+.model-answer { display: inline-block; margin-top: 8px; }
 .answer-option { text-align: left; min-height: 49px; padding: 11px 14px; border: 1px solid var(--line); background: transparent; font-size: 12px; line-height: 1.5; cursor: pointer; }
 .answer-option:hover:not(:disabled) { border-color: var(--green); background: #eeefe4; }
 .answer-option:disabled { cursor: default; }
