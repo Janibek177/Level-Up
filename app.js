@@ -381,7 +381,7 @@ function renderBook() {
 
 function renderQuizSelect() {
   const unit1Count = questions.filter(item => item.unit.startsWith("1.")).length;
-  const unit2Count = questions.filter(item => item.unit === "2").length;
+  const unit2Count = questions.filter(item => item.unit.startsWith("2.")).length;
   const unit3Count = unit3Questions.length;
   document.getElementById("quizUnit").innerHTML =
     `<option value="all">All units · ${questions.length + unit3Count} written questions</option>` +
@@ -405,7 +405,7 @@ function startQuiz() {
     : selected === "1"
       ? questions.filter(item => item.unit.startsWith("1."))
       : selected === "2"
-        ? questions.filter(item => item.unit === "2")
+        ? questions.filter(item => item.unit.startsWith("2."))
         : selected === "3"
           ? [...unit3Questions]
           : selected.startsWith("3.")
