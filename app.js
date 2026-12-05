@@ -560,7 +560,7 @@ function renderWordQuestion() {
     <h3 class="question-text">What does <em>${word}</em> mean?</h3>
     <label class="written-answer-label" for="wordWrittenAnswer">WRITE THE MEANING IN ENGLISH</label>
     <textarea class="written-answer" id="wordWrittenAnswer" rows="3" placeholder="Type the meaning yourself..." ${wordAnswered ? "disabled" : ""}></textarea>
-    <p class="written-answer-help">Capitalization and punctuation do not matter. Include the key meaning words.</p>
+    <p class="written-answer-help">Capitalization and punctuation do not matter. Close spelling, synonyms and a few key meaning words are accepted.</p>
     <div class="answer-feedback" id="wordAnswerFeedback" aria-live="polite"></div>
     <div class="quiz-footer"><span>WRITE YOUR ANSWER</span><div class="written-actions"><button class="button button-outline" id="checkWordAnswer" disabled>Check answer</button><button class="next-button" id="nextWordQuestion" disabled>${wordIndex === wordDeck.length - 1 ? "See results →" : "Next word →"}</button></div></div>`;
   const answerInput = document.getElementById("wordWrittenAnswer");
@@ -588,8 +588,103 @@ function renderWordQuestion() {
 function matchesVocabularyMeaning(response, meaning) {
   const ignoredWords = new Set(["a", "an", "the", "as", "at", "by", "for", "from", "in", "of", "on", "or", "to", "with"]);
   const expectedWords = meaning.toLowerCase().replace(/[-–—]/g, " ").replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(word => word && !ignoredWords.has(word));
-  const responseWords = new Set(response.toLowerCase().replace(/[-–—]/g, " ").replace(/[^a-z0-9\s]/g, " ").split(/\s+/));
-  return expectedWords.length > 0 && expectedWords.every(word => responseWords.has(word));
+  const responseWords = new Set(response.toLowerCase().replace(/[-–—]/g, " ").replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean));
+  if (expectedWords.length === 0 || responseWords.size === 0) return false;
+
+  const vocabularySynonyms = [
+    ["center", "centre", "middle"],
+    ["first", "initial", "earliest", "beginning"],
+    ["different", "various", "diverse"],
+    ["give", "provide", "offer"],
+    ["made", "make", "create"],
+    ["available", "provided", "accessible"],
+    ["let", "allow"],
+    ["go", "leave", "release"],
+    ["think", "consider", "believe"],
+    ["too", "very", "much", "excessively"],
+    ["much", "many", "lots"],
+    ["serious", "severe", "grave", "bad"],
+    ["goal", "target", "aim", "objective"],
+    ["start", "begin", "launch", "started"],
+    ["main", "primary", "central", "key"],
+    ["briefly", "shortly", "quickly", "summarily"],
+    ["exact", "precise", "literal"],
+    ["brave", "courageous", "heroic"],
+    ["people", "person", "persons", "humans"],
+    ["walking", "walk", "on foot"],
+    ["remove", "take out", "pull out", "extract"],
+    ["leave", "exit", "depart"],
+    ["important", "significant", "key"],
+    ["unexpected", "surprising", "sudden"],
+    ["very", "extremely", "really"],
+    ["worried", "concerned", "anxious"],
+    ["excited", "thrilled", "enthusiastic"],
+    ["below", "under", "underneath", "beneath"],
+    ["extremely", "very", "really"],
+    ["upset", "devastated", "distressed", "sad"],
+    ["approval", "admiration", "praise"],
+    ["central", "main", "core", "hub"],
+    ["meet", "gather", "get together"],
+    ["strong", "great", "intense"],
+    ["love", "passion", "enthusiasm"],
+    ["pay", "fee", "payment"],
+    ["tools", "equipment", "items"],
+    ["ideas", "suggestions", "brainstorm"],
+    ["decide", "determine", "choose"],
+    ["difficulty", "adversity", "hardship"],
+    ["deal", "handle", "manage"],
+    ["innovative", "groundbreaking", "new"],
+    ["many", "numerous", "several"],
+    ["likely", "expected", "probable"],
+    ["dependence", "reliance"],
+    ["factory", "processed"],
+    ["inactive", "sedentary"],
+    ["harm", "damage", "toll"],
+    ["honest", "frank", "sincerely"],
+    ["related", "relevant", "connected"],
+    ["different", "distinct", "separate"]
+  ];
+
+  const normalizedResponseWords = [...responseWords];
+  const uniqueExpectedWords = [...new Set(expectedWords)];
+  const matchedCount = uniqueExpectedWords.filter(expectedWord => {
+    return normalizedResponseWords.some(responseWord => {
+      if (answerWordsMatch(responseWord, expectedWord)) return true;
+
+      const synonymGroup = vocabularySynonyms.find(group =>
+        group.includes(responseWord) || group.includes(expectedWord)
+      );
+      if (synonymGroup &&
+          synonymGroup.includes(responseWord) &&
+          synonymGroup.includes(expectedWord)) return true;
+
+      if (responseWord.length < 4 || expectedWord.length < 4) return false;
+      const distance = vocabularyLevenshteinDistance(responseWord, expectedWord);
+      const maxDistance = Math.max(expectedWord.length, responseWord.length) >= 8 ? 2 : 1;
+      return distance <= maxDistance;
+    });
+  }).length;
+
+  if (uniqueExpectedWords.length === 1) return matchedCount === 1;
+  if (uniqueExpectedWords.length === 2) return matchedCount >= 1;
+  const required = Math.max(2, Math.ceil(uniqueExpectedWords.length * 0.6));
+  return matchedCount >= required;
+}
+
+function vocabularyLevenshteinDistance(first, second) {
+  const previous = Array.from({length: second.length + 1}, (_, index) => index);
+  for (let firstIndex = 1; firstIndex <= first.length; firstIndex++) {
+    const current = [firstIndex];
+    for (let secondIndex = 1; secondIndex <= second.length; secondIndex++) {
+      current[secondIndex] = Math.min(
+        current[secondIndex - 1] + 1,
+        previous[secondIndex] + 1,
+        previous[secondIndex - 1] + (first[firstIndex - 1] === second[secondIndex - 1] ? 0 : 1)
+      );
+    }
+    previous.splice(0, previous.length, ...current);
+  }
+  return previous[second.length];
 }
 
 function renderQuizSelect() {
