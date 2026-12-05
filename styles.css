@@ -67,6 +67,16 @@ button { color: inherit; }
 .unit-tab { white-space: nowrap; padding: 12px 15px 13px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #7c847b; font-size: 12px; cursor: pointer; }
 .unit-tab.active { color: var(--ink); border-color: var(--green); font-weight: 700; }
 .unit-tab small { display: block; margin-top: 5px; font: 9px var(--mono); color: var(--rust); }
+.words-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 18px; }
+.words-toolbar p { margin: 0; color: var(--muted); font: 10px var(--mono); letter-spacing: .04em; }
+.words-source-note { display: inline-block; margin-top: 5px; font-size: 10px; }
+.word-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.word-card { display: grid; grid-template-columns: 27px 1fr; gap: 10px; min-height: 100px; padding: 16px; background: #e8e7dc; }
+.word-card>span { color: var(--rust); font: 9px var(--mono); padding-top: 4px; }
+.word-card h3 { margin: 0 0 7px; font: 500 17px/1.2 var(--serif); overflow-wrap: anywhere; }
+.word-card p { margin: 0; color: #667068; font-size: 11px; line-height: 1.55; }
+.word-test-card { margin-top: 4px; }
+.word-result-actions { display: flex; justify-content: center; gap: 9px; }
 .book-layout { min-height: 352px; display: grid; grid-template-columns: 1.02fr .98fr; background: #e8e7dc; }
 .book-photo { min-height: 352px; position: relative; overflow: hidden; background: #d3d9ce; }
 .book-photo img { width: 100%; height: 100%; min-height: 352px; object-fit: cover; filter: saturate(.72); }
@@ -153,8 +163,9 @@ button { color: inherit; }
 @media (max-width: 620px) {
   .topbar { height: 68px; }
   .brand { font-size: 11px; }
-  .main-nav { gap: 13px; }
-  .nav-link { font-size: 11px; }
+  .main-nav { gap: 8px; }
+  .nav-link { font-size: 10px; padding: 0 1px; }
+  .brand-sub { font-size: 8px; }
   .hero { grid-template-columns: 1fr; padding: 42px 0 25px; }
   .hero-art { min-height: 250px; }
   .hero-art>img { height: 260px; }
@@ -171,6 +182,12 @@ button { color: inherit; }
   .book-layout { grid-template-columns: 1fr; }
   .book-photo,.book-photo img { min-height: 250px; height: 250px; }
   .book-notes { padding: 27px 22px; }
+  .words-toolbar { align-items: flex-start; flex-direction: column; }
+  .word-grid { grid-template-columns: repeat(2,1fr); gap: 8px; }
+  .word-card { grid-template-columns: 22px 1fr; gap: 6px; padding: 12px 10px; }
+  .word-card h3 { font-size: 15px; }
+  .word-card p { font-size: 10px; }
+  .word-result-actions { flex-direction: column; align-items: center; }
   .quiz-toolbar { flex-wrap: wrap; }
   .quiz-level { margin-left: 0; }
   .quiz-toolbar .button-outline { margin-left: auto; }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f0e8">
-  <title>Fieldnotes — Earth & Animals</title>
+  <title>Fieldnotes — PreToefl 2 Study Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -19,6 +19,7 @@
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <button class="nav-link active" data-view="book">Book</button>
+        <button class="nav-link" data-view="words">Words</button>
         <button class="nav-link" data-view="quiz">Quiz</button>
         <button class="nav-link" data-view="gallery">Photos <span class="nav-count" id="navPhotoCount">83</span></button>
       </nav>
@@ -30,25 +31,25 @@
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-line"></span> A FIELD GUIDE TO OUR WORLD</div>
           <h1>A big world.<br><em>Made clearer.</em></h1>
-          <p>Explore twelve chapters from your photos — from Earth's deep interior to the immune system and human microbiome.</p>
+          <p>Explore 21 chapters from your photos — from Earth's deep interior to the human brain, health and modern transport.</p>
           <div class="hero-actions">
             <button class="button button-dark" data-go="book">Open the book <span aria-hidden="true">↗</span></button>
             <button class="button button-quiet" data-go="quiz">Take the challenge <span aria-hidden="true">→</span></button>
           </div>
-          <div class="hero-footnote"><span>01 — 12</span><span>EARTH / LIFE / HUMAN BODY</span></div>
+          <div class="hero-footnote"><span>01 — 21</span><span>EARTH / BRAIN / HEALTH / TECHNOLOGY</span></div>
         </div>
         <div class="hero-art">
           <img src="photo_32_2026-12-02_19-58-01.jpg" alt="A photographed textbook page about Earth">
           <div class="art-label"><span>FIELD STUDY № 01</span><b>Planet Earth</b><span>FOUNDATIONS · SYSTEMS · LIFE</span></div>
-          <span class="art-index">01—83</span>
+          <span class="art-index">01—166</span>
         </div>
       </section>
 
       <section class="stats-strip" aria-label="Study guide contents">
-        <div><strong id="topicCount">12</strong><span>STUDY TOPICS</span></div>
-        <div><strong id="questionCount">150</strong><span>CHALLENGE QUESTIONS</span></div>
-        <div><strong id="photoCount">83</strong><span>ORIGINAL PHOTOS</span></div>
-        <div class="progress-stat"><span>YOUR PROGRESS</span><div class="progress-track"><i id="progressBar"></i></div><b id="progressLabel">0 / 150</b></div>
+        <div><strong id="topicCount">21</strong><span>STUDY TOPICS</span></div>
+        <div><strong id="questionCount">250</strong><span>CHALLENGE QUESTIONS</span></div>
+        <div><strong id="photoCount">166</strong><span>ORIGINAL PHOTOS</span></div>
+        <div class="progress-stat"><span>YOUR PROGRESS</span><div class="progress-track"><i id="progressBar"></i></div><b id="progressLabel">0 / 250</b></div>
       </section>
 
       <section class="view-panel active" id="bookView" aria-label="Study book">
@@ -60,10 +61,26 @@
         <div class="book-layout" id="bookContent"></div>
       </section>
 
+      <section class="view-panel" id="wordsView" aria-label="Vocabulary practice">
+        <div class="section-heading">
+          <div><div class="eyebrow">VOCABULARY / 02</div><h2>Words</h2></div>
+          <p>Review each word and its meaning, then take the unit test.<br>Score at least 70% to pass.<br><small class="words-source-note">Vocabulary from every unit included in your document.</small></p>
+        </div>
+        <div class="unit-tabs" id="wordTabs" role="tablist" aria-label="Vocabulary units"></div>
+        <div id="wordListArea">
+          <div class="words-toolbar">
+            <p id="wordUnitSummary"></p>
+            <button class="button button-dark" id="startWordTest">Test this unit <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="word-grid" id="wordGrid"></div>
+        </div>
+        <div class="quiz-card word-test-card" id="wordTestArea" hidden></div>
+      </section>
+
       <section class="view-panel" id="quizView" aria-label="Quiz">
         <div class="section-heading">
-          <div><div class="eyebrow">THE CHALLENGE / 02</div><h2>Test your understanding</h2></div>
-          <p>All questions are based on Units 1–3.<br>Write short answers using facts from the book.</p>
+          <div><div class="eyebrow">THE CHALLENGE / 03</div><h2>Test your understanding</h2></div>
+          <p>Questions cover Units 1–5.<br>Write open answers using facts from the book.</p>
         </div>
         <div class="quiz-toolbar">
           <label for="quizUnit">TEST</label>
@@ -76,8 +93,8 @@
 
       <section class="view-panel" id="galleryView" aria-label="Photo archive">
         <div class="section-heading">
-          <div><div class="eyebrow">SOURCE ARCHIVE / 03</div><h2>Photo archive</h2></div>
-          <p>All 83 photos from Units 1, 2 and 3.<br>Select a photo to see it up close.</p>
+          <div><div class="eyebrow">SOURCE ARCHIVE / 04</div><h2>Photo archive</h2></div>
+          <p>All 166 photos from Units 1–5.<br>Select a photo to see it up close.</p>
         </div>
         <div class="gallery-toolbar">
           <div class="filter-pills" id="galleryFilters" aria-label="Filter photos"></div>
@@ -95,6 +112,7 @@
     <div class="dialog-caption" id="dialogCaption"></div>
   </dialog>
   <script src="question-bank.js"></script>
+  <script src="words.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

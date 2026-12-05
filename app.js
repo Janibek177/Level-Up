@@ -150,7 +150,115 @@ const unit3Chapters = [
     photoTitle: "Body bugs: the human microbiome"
   }
 ];
-const bookUnits = [...units, ...unit2Chapters, ...unit3Chapters];
+const unit4Chapters = [
+  {
+    id: "4.1", title: "Grey Matter", subtitle: "Inside the human brain", image: 1, pages: "PHOTOS 01–14",
+    intro: "The brain coordinates information by passing signals between neurons and processing what the senses report.",
+    notes: [
+      ["01", "The brain contains neurons and an extensive network of connections. Neurons communicate using electrical and chemical signals."],
+      ["02", "A neuron's cell body and its connections have different roles. Synapses are the junctions where neurons pass messages."],
+      ["03", "White matter contains insulated nerve fibres; grey matter contains many neuron cell bodies and connections."],
+      ["04", "The brain receives sensory inputs, processes them and coordinates outputs. Its connected regions contribute to different functions."],
+      ["05", "Brain imaging lets researchers observe activity and investigate how different regions respond to tasks."]
+    ],
+    photoTitle: "The human brain"
+  },
+  {
+    id: "4.2", title: "Faces & memory", subtitle: "Recognising people", image: 15, pages: "PHOTOS 15–19",
+    intro: "Face recognition helps people identify familiar faces, and the book compares this ability with face recognition in paper wasps.",
+    notes: [
+      ["01", "The fusiform gyrus, in the brain's temporal region, is associated with recognising faces."],
+      ["02", "Face recognition helps people identify familiar people, even after a long time apart."],
+      ["03", "The reading describes paper wasps as able to distinguish faces, showing that face recognition is not limited to humans."],
+      ["04", "Recognising one's own face is a more complex skill than simply seeing a face."]
+    ],
+    photoTitle: "Never forget a face"
+  },
+  {
+    id: "4.3", title: "Memory", subtitle: "Habits that support recall", image: 20, pages: "PHOTOS 20–23",
+    intro: "The memory pages consider everyday habits that support the brain and how reliance on devices may change what people remember.",
+    notes: [
+      ["01", "The book recommends exercise, brain training, enough sleep, meditation and focusing attention as ways to support memory."],
+      ["02", "It also links memory and brain health with managing stress, social connection, vitamin D and limiting alcohol."],
+      ["03", "The technology article asks whether people remember facts less often when phones and computers store information for them."],
+      ["04", "The article describes research in which people were more likely to remember where information could be found than the facts themselves."]
+    ],
+    photoTitle: "How to naturally improve your memory"
+  },
+  {
+    id: "4.4", title: "Sleep & dreams", subtitle: "Sleep and what-if pages", image: 32, pages: "PHOTOS 24–39",
+    intro: "Sleep, circadian rhythms and dream recall sit alongside the book's what-if pages on plastic waste and black holes.",
+    notes: [
+      ["01", "Morning sunlight helps keep the circadian clock in line. The book presents this biological clock as important for healthy sleep."],
+      ["02", "Screens and stimulating activities before bed can disrupt the body's preparation for sleep."],
+      ["03", "The pages connect sleep deprivation with impaired judgement, weight gain, raised blood pressure, accidents, mood disorders and hallucinations."],
+      ["04", "People spend a substantial part of life asleep, but often do not remember their dreams. The dream article discusses the hippocampus and memory formation."],
+      ["05", "The plastic spread reports that a plastic bag may be used for about 15 minutes, while a bottle can take about 450 years to break down."],
+      ["06", "The black-hole page describes the event horizon as the boundary beyond which light cannot escape."]
+    ],
+    photoTitle: "How to get a good night's sleep"
+  },
+  {
+    id: "4.5", title: "Fear", subtitle: "The brain's survival response", image: 40, pages: "PHOTOS 40–45",
+    intro: "The fear pages explain how the brain assesses a possible threat and prepares the body to respond.",
+    notes: [
+      ["01", "The book describes a fast route that sends threat information from the thalamus to the amygdala, which can alert the hypothalamus."],
+      ["02", "A slower route allows the brain to analyse sensory information and context before a response is maintained or changed."],
+      ["03", "The hypothalamus activates the sympathetic nervous system and adrenal system during the fight-or-flight response."],
+      ["04", "The article on inherited fears discusses experiments with mice and asks how fear responses may be passed between generations."]
+    ],
+    photoTitle: "Fight or flight"
+  }
+];
+const unit5Chapters = [
+  {
+    id: "5.1", title: "Experiments that changed the world", subtitle: "Evidence and discovery", image: 5, pages: "PHOTOS 01–11",
+    intro: "The reading links scientific discoveries to observations, carefully designed experiments and evidence that changes an explanation.",
+    notes: [
+      ["01", "Alexander Fleming noticed that mould had affected bacteria in a dish. This observation led to the discovery of penicillin."],
+      ["02", "Louis Pasteur used swan-neck flasks to challenge spontaneous generation: broth stayed clear when contamination by microbes was prevented."],
+      ["03", "Rutherford's gold-foil experiment showed that most alpha particles passed through, while some were deflected, supporting the idea of a small, dense atomic nucleus."],
+      ["04", "Lavoisier's sealed-container experiment illustrated conservation of mass: the total mass remained the same during a chemical change."],
+      ["05", "The graphene article describes making a single layer from graphite with sticky tape. The Higgs article follows a proposed theory and later experimental evidence."]
+    ],
+    photoTitle: "Experiments that changed the world"
+  },
+  {
+    id: "5.2", title: "Medical innovation", subtitle: "Treatments designed for people", image: 12, pages: "PHOTOS 12–21",
+    intro: "These pages explore targeted medicine, stem cells, personalised treatments, 3D printing and technology that can help people move.",
+    notes: [
+      ["01", "Nanomedicine aims to deliver treatment to a specific target, such as a tumour, while limiting effects elsewhere."],
+      ["02", "The stem-cell treatment diagram shows cells being collected, given signals that guide specialisation, and then implanted in the retina."],
+      ["03", "Personalised medicine uses differences such as genetic characteristics to help select treatments and doses."],
+      ["04", "The book describes 3D printing for prosthetics and body parts, while noting that printed structures must meet the body's needs."],
+      ["05", "A brain-computer interface can interpret brain signals and send electrical pulses through electrodes to help activate leg muscles."]
+    ],
+    photoTitle: "Nanomedicine"
+  },
+  {
+    id: "5.3", title: "Health & prevention", subtitle: "Germs and heart disease", image: 22, pages: "PHOTOS 22–27",
+    intro: "The pages show how infections spread and how heart disease can develop when blood vessels become narrowed or blocked.",
+    notes: [
+      ["01", "The book identifies body fluids, skin-to-skin contact, contaminated food or drink, and droplets as routes by which germs can spread."],
+      ["02", "Vaccination is presented as a way to train the immune system to recognise a pathogen and respond to it."],
+      ["03", "The heart-disease diagram shows plaque narrowing a blood vessel and restricting blood flow; a clot can block the vessel."],
+      ["04", "The pages list smoking, diet, exercise and alcohol intake among factors connected with heart-disease risk."]
+    ],
+    photoTitle: "How germs spread"
+  },
+  {
+    id: "5.4", title: "Modern transport", subtitle: "Vehicles, air traffic and decisions", image: 28, pages: "PHOTOS 28–38",
+    intro: "The transport pages explain how flight information is organised and how self-driving systems use sensors and software.",
+    notes: [
+      ["01", "Air-traffic systems use flight data such as call signs, equipment, route, sector and altitude to track aircraft."],
+      ["02", "The self-driving vehicle article describes technology that gathers information about the road and responds to nearby hazards."],
+      ["03", "The Tesla Model S page labels features including cameras, autopilot vision, lane changing and blind-spot assistance."],
+      ["04", "The reading raises questions about how an autonomous vehicle should respond in an unavoidable crash and who is responsible for that decision."]
+    ],
+    photoTitle: "Air traffic and flight routes"
+  }
+];
+const bookUnits = [...units, ...unit2Chapters, ...unit3Chapters, ...unit4Chapters, ...unit5Chapters];
 
 let questions = [/*
   {unit:"1.1", q:"How can slow movement in Earth's mantle eventually change the position of continents?", options:["Heat-driven currents help move Earth's plates","The liquid outer core directly pushes each continent","Air pressure moves the continental crust","The inner core expands every season"], answer:0, explanation:"Slow currents carry heat through the mantle. The moving plates above them carry the continents."},
@@ -322,6 +430,11 @@ const pageTitles = {
 };
 const imageName = (n, unit = "1") => {
   if (unit === "3" || unit.startsWith("3.")) return `unit3/photo_${n}_2026-12-03_22-03-12.jpg`;
+  if (unit === "4" || unit.startsWith("4.")) return `unit4/photo_${n}_2026-12-05_17-32-28.jpg`;
+  if (unit === "5" || unit.startsWith("5.")) {
+    const timestamp = n <= 20 ? "2026-12-05_17-33-34" : "2026-12-05_17-33-35";
+    return `unit5/photo_${n}_${timestamp}.jpg`;
+  }
   if (unit === "2" || unit.startsWith("2.")) {
     const timestamp = n <= 17 ? "2026-12-02_20-44-46" : "2026-12-02_20-44-47";
     return `unit2/photo_${n}_${timestamp}.jpg`;
@@ -339,6 +452,12 @@ const unit2PhotoTitles = {
 };
 const allFilter = "all";
 let activeUnit = "1.1";
+let activeWordUnit = "1.1";
+let wordDeck = [];
+let wordIndex = 0;
+let wordScore = 0;
+let wordAnswered = false;
+let wordProgress = JSON.parse(localStorage.getItem("fieldnotes-word-progress") || "{}");
 let currentFilter = allFilter;
 let galleryQuery = "";
 let deck = [];
@@ -368,9 +487,9 @@ function renderBookTabs() {
 }
 function renderBook() {
   const unit = bookUnits.find(item => item.id === activeUnit);
-  const sourceLabel = unit.id.startsWith("2.") || unit.id.startsWith("3.")
-    ? `UNIT ${unit.id[0]} · PHOTO ${String(unit.image).padStart(2,"0")}`
-    : `PAGE ${pageMap[unit.image]}`;
+  const sourceLabel = unit.id.startsWith("1.")
+    ? `PAGE ${pageMap[unit.image]}`
+    : `UNIT ${unit.id[0]} · PHOTO ${String(unit.image).padStart(2,"0")}`;
   document.getElementById("bookContent").innerHTML = `
     <div class="book-photo"><img src="${imageName(unit.image, unit.id)}" alt="${sourceLabel}: ${unit.photoTitle}"><div class="book-photo-caption"><span>VISUAL SOURCE · ${sourceLabel}</span><b>${unit.photoTitle}</b></div></div>
     <article class="book-notes"><div class="chapter-kicker">UNIT ${unit.id} / ${unit.pages}</div><h3>${unit.subtitle}</h3><p class="chapter-intro">${unit.intro}</p>
@@ -379,16 +498,107 @@ function renderBook() {
     </article>`;
 }
 
+function renderWordTabs() {
+  const tabs = document.getElementById("wordTabs");
+  tabs.innerHTML = window.fieldnotesVocabulary.map(unit => {
+    const progress = wordProgress[unit.id];
+    const status = progress && progress.passed ? "PASSED" : progress ? `${progress.best}% BEST` : `${unit.words.length} WORDS`;
+    return `<button class="unit-tab${unit.id === activeWordUnit ? " active" : ""}" data-word-unit="${unit.id}" role="tab" aria-selected="${unit.id === activeWordUnit}"><small>${unit.id} · ${status}</small>${unit.title}</button>`;
+  }).join("");
+  tabs.querySelectorAll(".unit-tab").forEach(button => button.addEventListener("click", () => {
+    activeWordUnit = button.dataset.wordUnit;
+    document.getElementById("wordTestArea").hidden = true;
+    document.getElementById("wordListArea").hidden = false;
+    renderWordTabs();
+    renderWords();
+  }));
+}
+function renderWords() {
+  const unit = window.fieldnotesVocabulary.find(item => item.id === activeWordUnit);
+  const progress = wordProgress[unit.id];
+  document.getElementById("wordUnitSummary").textContent =
+    `${unit.words.length} words · ${progress && progress.passed ? "Passed" : progress ? `Best score: ${progress.best}%` : "Not tested yet"}`;
+  document.getElementById("wordGrid").innerHTML = unit.words.map(([word, meaning], index) =>
+    `<article class="word-card"><span>${String(index + 1).padStart(2, "0")}</span><div><h3>${word}</h3><p>${meaning}</p></div></article>`
+  ).join("");
+}
+function startWordTest() {
+  const unit = window.fieldnotesVocabulary.find(item => item.id === activeWordUnit);
+  wordDeck = shuffle(unit.words);
+  wordIndex = 0;
+  wordScore = 0;
+  wordAnswered = false;
+  document.getElementById("wordListArea").hidden = true;
+  document.getElementById("wordTestArea").hidden = false;
+  renderWordQuestion();
+}
+function renderWordQuestion() {
+  const card = document.getElementById("wordTestArea");
+  if (wordIndex >= wordDeck.length) {
+    const percent = Math.round(wordScore / wordDeck.length * 1000) / 10;
+    const passed = wordScore / wordDeck.length >= 0.7;
+    const previous = wordProgress[activeWordUnit] || {best: 0, passed: false};
+    wordProgress[activeWordUnit] = {
+      best: Math.max(previous.best || 0, percent),
+      passed: previous.passed || passed
+    };
+    localStorage.setItem("fieldnotes-word-progress", JSON.stringify(wordProgress));
+    renderWordTabs();
+    renderWords();
+    card.innerHTML = `<div class="result-state"><div class="eyebrow">UNIT ${activeWordUnit} · TEST COMPLETE</div><div class="result-score">${percent}<span style="font-size:25px;color:#879086">%</span></div><h3>${passed ? "Unit passed." : "Keep practising."}</h3><p>You got ${wordScore} of ${wordDeck.length} words right. ${passed ? "You reached the 70% pass mark." : "You need 70% or higher to pass. Review the words and try again."}</p><div class="word-result-actions"><button class="button button-outline" id="reviewWordList">Review words</button><button class="button button-dark" id="retryWordTest">Try again ↻</button></div></div>`;
+    document.getElementById("reviewWordList").addEventListener("click", () => {
+      card.hidden = true;
+      document.getElementById("wordListArea").hidden = false;
+    });
+    document.getElementById("retryWordTest").addEventListener("click", startWordTest);
+    return;
+  }
+  wordAnswered = false;
+  const [word, meaning] = wordDeck[wordIndex];
+  card.innerHTML = `<div class="quiz-meta"><span><strong>UNIT ${activeWordUnit}</strong> · WORD ${wordIndex + 1} OF ${wordDeck.length}</span><span>${wordScore} CORRECT</span></div>
+    <div class="quiz-progress"><i style="width:${wordIndex / wordDeck.length * 100}%"></i></div>
+    <h3 class="question-text">What does <em>${word}</em> mean?</h3>
+    <label class="written-answer-label" for="wordWrittenAnswer">WRITE THE MEANING IN ENGLISH</label>
+    <textarea class="written-answer" id="wordWrittenAnswer" rows="3" placeholder="Type the meaning yourself..." ${wordAnswered ? "disabled" : ""}></textarea>
+    <p class="written-answer-help">Capitalization and punctuation do not matter. Include the key meaning words.</p>
+    <div class="answer-feedback" id="wordAnswerFeedback" aria-live="polite"></div>
+    <div class="quiz-footer"><span>WRITE YOUR ANSWER</span><div class="written-actions"><button class="button button-outline" id="checkWordAnswer" disabled>Check answer</button><button class="next-button" id="nextWordQuestion" disabled>${wordIndex === wordDeck.length - 1 ? "See results →" : "Next word →"}</button></div></div>`;
+  const answerInput = document.getElementById("wordWrittenAnswer");
+  const checkButton = document.getElementById("checkWordAnswer");
+  answerInput.addEventListener("input", () => {
+    checkButton.disabled = !answerInput.value.trim() || wordAnswered;
+  });
+  checkButton.addEventListener("click", () => {
+    if (wordAnswered) return;
+    wordAnswered = true;
+    const correct = matchesVocabularyMeaning(answerInput.value, meaning);
+    if (correct) wordScore++;
+    answerInput.disabled = true;
+    checkButton.disabled = true;
+    const feedback = document.getElementById("wordAnswerFeedback");
+    feedback.classList.toggle("wrong", !correct);
+    feedback.innerHTML = `<strong>${correct ? "Correct." : "Not quite."}</strong> ${correct ? "" : `The meaning is: ${meaning}`}`;
+    document.getElementById("nextWordQuestion").disabled = false;
+  });
+  document.getElementById("nextWordQuestion").addEventListener("click", () => {
+    wordIndex++;
+    renderWordQuestion();
+  });
+}
+function matchesVocabularyMeaning(response, meaning) {
+  const ignoredWords = new Set(["a", "an", "the", "as", "at", "by", "for", "from", "in", "of", "on", "or", "to", "with"]);
+  const expectedWords = meaning.toLowerCase().replace(/[-–—]/g, " ").replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(word => word && !ignoredWords.has(word));
+  const responseWords = new Set(response.toLowerCase().replace(/[-–—]/g, " ").replace(/[^a-z0-9\s]/g, " ").split(/\s+/));
+  return expectedWords.length > 0 && expectedWords.every(word => responseWords.has(word));
+}
+
 function renderQuizSelect() {
-  const unit1Count = questions.filter(item => item.unit.startsWith("1.")).length;
-  const unit2Count = questions.filter(item => item.unit.startsWith("2.")).length;
-  const unit3Count = unit3Questions.length;
+  const allQuestions = [...questions, ...unit3Questions];
+  const countForUnit = unit => allQuestions.filter(item => item.unit.startsWith(`${unit}.`)).length;
   document.getElementById("quizUnit").innerHTML =
-    `<option value="all">All units · ${questions.length + unit3Count} written questions</option>` +
-    `<option value="1">Unit 1 full test · ${unit1Count} written questions</option>` +
-    `<option value="2">Unit 2 full test · ${unit2Count} written questions</option>` +
-    `<option value="3">Unit 3 full test · ${unit3Count} written questions</option>` +
-    [...units, ...unit2Chapters, ...unit3Chapters].map(unit => `<option value="${unit.id}">${unit.id} · ${unit.title}</option>`).join("");
+    `<option value="all">All units · ${allQuestions.length} written questions</option>` +
+    [1, 2, 3, 4, 5].map(unit => `<option value="${unit}">Unit ${unit} full test · ${countForUnit(unit)} written questions</option>`).join("") +
+    bookUnits.map(unit => `<option value="${unit.id}">${unit.id} · ${unit.title}</option>`).join("");
 }
 function shuffle(items) {
   const shuffledItems = [...items];
@@ -410,7 +620,7 @@ function startQuiz() {
           ? [...unit3Questions]
           : selected.startsWith("3.")
             ? unit3Questions.filter(item => item.unit === selected)
-            : questions.filter(item => item.unit === selected || item.section === selected);
+            : questions.filter(item => item.unit === selected || item.unit.startsWith(`${selected}.`) || item.section === selected);
   deck = shuffle(pool);
   questionIndex = 0;
   score = 0;
@@ -619,8 +829,21 @@ function groupForUnit2Photo(n) {
 function groupForUnit3Photo(n) {
   return n <= 9 ? "3.1" : "3.2";
 }
+function groupForUnit4Photo(n) {
+  if (n <= 14) return "4.1";
+  if (n <= 19) return "4.2";
+  if (n <= 23) return "4.3";
+  if (n <= 39) return "4.4";
+  return "4.5";
+}
+function groupForUnit5Photo(n) {
+  if (n <= 11) return "5.1";
+  if (n <= 21) return "5.2";
+  if (n <= 27) return "5.3";
+  return "5.4";
+}
 function renderGalleryFilters() {
-  const filters = [{id:allFilter,label:"All photos · 83"},...bookUnits.map(unit => ({id:unit.id,label:`${unit.id} ${unit.title}`}))];
+  const filters = [{id:allFilter,label:"All photos · 166"},...bookUnits.map(unit => ({id:unit.id,label:`${unit.id} ${unit.title}`}))];
   const host = document.getElementById("galleryFilters");
   host.innerHTML = filters.map(filter => `<button class="filter-pill${filter.id === currentFilter ? " active" : ""}" data-filter="${filter.id}">${filter.label}</button>`).join("");
   host.querySelectorAll(".filter-pill").forEach(button => button.addEventListener("click", () => {
@@ -643,6 +866,16 @@ function renderGallery() {
     ...Array.from({length:23},(_,index) => {
       const number = index + 1;
       return {number, sourceUnit:"3", group:groupForUnit3Photo(number), title:unit3PhotoTitles[number], label:`UNIT 3 · PHOTO ${String(number).padStart(2,"0")}`};
+    }),
+    ...Array.from({length:45},(_,index) => {
+      const number = index + 1;
+      const group = groupForUnit4Photo(number);
+      return {number, sourceUnit:"4", group, title:unit4PhotoTitles[number] || unit4Chapters.find(unit => unit.id === group).title, label:`UNIT 4 · PHOTO ${String(number).padStart(2,"0")}`};
+    }),
+    ...Array.from({length:38},(_,index) => {
+      const number = index + 1;
+      const group = groupForUnit5Photo(number);
+      return {number, sourceUnit:"5", group, title:unit5PhotoTitles[number] || unit5Chapters.find(unit => unit.id === group).title, label:`UNIT 5 · PHOTO ${String(number).padStart(2,"0")}`};
     })
   ].filter(photo => {
     const query = galleryQuery.trim().toLowerCase();
@@ -660,23 +893,27 @@ function renderGallery() {
 }
 function openPhoto(number, sourceUnit) {
   const image = document.getElementById("dialogImage");
-  const title = sourceUnit === "3"
-    ? unit3PhotoTitles[number]
-    : sourceUnit === "2"
-      ? unit2PhotoTitles[number]
-      : pageTitles[pageMap[number]] || "PreToefl 2 page";
+  const title = sourceUnit === "5"
+    ? unit5PhotoTitles[number] || unit5Chapters.find(unit => unit.id === groupForUnit5Photo(number)).title
+    : sourceUnit === "4"
+      ? unit4PhotoTitles[number] || unit4Chapters.find(unit => unit.id === groupForUnit4Photo(number)).title
+      : sourceUnit === "3"
+        ? unit3PhotoTitles[number]
+        : sourceUnit === "2"
+          ? unit2PhotoTitles[number]
+          : pageTitles[pageMap[number]] || "PreToefl 2 page";
   image.src = imageName(number, sourceUnit);
   image.alt = title;
-  document.getElementById("dialogCaption").textContent = sourceUnit === "3"
-    ? `${title} · UNIT 3 PHOTO ${number} / 23`
-    : sourceUnit === "2"
-      ? `${title} · UNIT 2 PHOTO ${number} / 28`
-      : `${title} · PHOTO ${number} / 32 · PAGE ${pageMap[number]}`;
+  const photoCounts = {"1":32,"2":28,"3":23,"4":45,"5":38};
+  document.getElementById("dialogCaption").textContent = sourceUnit === "1"
+    ? `${title} · PHOTO ${number} / ${photoCounts[sourceUnit]} · PAGE ${pageMap[number]}`
+    : `${title} · UNIT ${sourceUnit} PHOTO ${number} / ${photoCounts[sourceUnit]}`;
   document.getElementById("imageDialog").showModal();
 }
 
 document.getElementById("quizUnit").addEventListener("change", startQuiz);
 document.getElementById("restartQuiz").addEventListener("click", startQuiz);
+document.getElementById("startWordTest").addEventListener("click", startWordTest);
 document.getElementById("gallerySearch").addEventListener("input", event => { galleryQuery = event.target.value; renderGallery(); });
 document.getElementById("closeDialog").addEventListener("click", () => document.getElementById("imageDialog").close());
 document.getElementById("imageDialog").addEventListener("click", event => {
@@ -692,12 +929,27 @@ const unit3PhotoTitles = {
   19:"Types of superbug",20:"How resistance spreads",21:"Antibiotic resistance mechanisms",
   22:"Superbugs in hospitals",23:"Meningitis"
 };
+const unit4PhotoTitles = {
+  1:"The human brain",4:"Inside your brain",15:"Never forget a face",
+  20:"How to naturally improve your memory",22:"How technology changes our memory",
+  32:"How to get a good night's sleep",34:"Why can't we remember our dreams?",
+  36:"Plastic and black holes: what-if questions",40:"Fight or flight",42:"Are fears genetic?"
+};
+const unit5PhotoTitles = {
+  5:"Fleming and Pasteur: discoveries in microbiology",8:"Rutherford's gold-foil experiment and conservation of mass",
+  10:"The creation of graphene",12:"Nanomedicine",14:"Stem cells and curing blindness",
+  16:"Personalised medicine",18:"Printing body parts",20:"Helping people to walk again",
+  22:"How germs spread",26:"Halting heart attacks and strokes",
+  28:"Air traffic and flight data",32:"Self-driving vehicles explained",35:"Inside Tesla's Model S"
+};
 document.getElementById("topicCount").textContent = String(bookUnits.length);
 document.getElementById("questionCount").textContent = String(questions.length + unit3Questions.length);
-document.getElementById("photoCount").textContent = "83";
-document.getElementById("navPhotoCount").textContent = "83";
+document.getElementById("photoCount").textContent = "166";
+document.getElementById("navPhotoCount").textContent = "166";
 renderBookTabs();
 renderBook();
+renderWordTabs();
+renderWords();
 renderQuizSelect();
 renderGalleryFilters();
 renderGallery();
